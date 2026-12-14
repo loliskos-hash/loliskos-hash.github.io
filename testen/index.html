@@ -50,8 +50,15 @@
 
   <section id="ios" hidden>
     <div class="step">
+      <h2>So geht’s (Video, 25 Sekunden)</h2>
+      <video data-ziel="schritt1-ios" controls muted playsinline preload="none" poster="iphone-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
+        <source src="iphone-anleitung.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="step" id="schritt1-ios">
       <h2>1. Einmalig: TestFlight installieren</h2>
       <p class="soft">TestFlight ist die kostenlose Test-App von Apple. Lade sie aus dem App Store und komm danach hierher zurück.</p>
+      <p class="soft"><b>Wichtig:</b> Warte, bis TestFlight fertig installiert ist. Erst dann klappt „Testen“.</p>
       <a class="btn" href="https://apps.apple.com/app/testflight/id899247664">TestFlight laden</a>
     </div>
     <div class="step">
@@ -70,7 +77,7 @@
   <section id="android" hidden>
     <div class="step">
       <h2>So geht’s (Video, 30 Sekunden)</h2>
-      <video controls muted playsinline preload="none" poster="android-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
+      <video data-ziel="schritt1" controls muted playsinline preload="none" poster="android-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
         <source src="android-anleitung.mp4" type="video/mp4">
       </video>
     </div>
@@ -115,10 +122,10 @@
   document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { location.hash = b.dataset.os; scrollTo(0, 0); });
   addEventListener('hashchange', show);
   // Nach dem Video zu Schritt 1 scrollen (vorher Vollbild verlassen)
-  document.querySelector('video').addEventListener('ended', async () => {
+  document.querySelectorAll('video').forEach(v => v.addEventListener('ended', async () => {
     if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
-    setTimeout(() => document.getElementById('schritt1').scrollIntoView({ behavior: 'smooth' }), 400);
-  });
+    setTimeout(() => document.getElementById(v.dataset.ziel).scrollIntoView({ behavior: 'smooth' }), 400);
+  }));
   show();
 </script>
 </html>
