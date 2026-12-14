@@ -65,7 +65,7 @@
         <source src="android-anleitung.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="step">
+    <div class="step" id="schritt1">
       <h2>1. Einmalig: Testergruppe beitreten</h2>
       <p class="soft">Melde dich mit dem Google-Konto an, das du auf deinem Handy für den Play Store benutzt, und tippe auf „Gruppe beitreten“. Komm danach hierher zurück.</p>
       <a class="btn" href="https://groups.google.com/g/ludeldoo-app-tester/about" target="_blank" rel="noopener">Gruppe beitreten</a>
@@ -99,6 +99,11 @@
     }
   }
   document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { location.hash = b.dataset.os; show(b.dataset.os); });
+  // Nach dem Video zu Schritt 1 scrollen (vorher Vollbild verlassen)
+  document.querySelector('video').addEventListener('ended', async () => {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    setTimeout(() => document.getElementById('schritt1').scrollIntoView({ behavior: 'smooth' }), 400);
+  });
   const h = location.hash.slice(1);
   show(h === 'ios' || h === 'android' ? h : /android/i.test(navigator.userAgent) ? 'android' : 'ios');
 </script>
