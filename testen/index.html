@@ -31,14 +31,18 @@
   .wahl{display:grid;gap:12px;margin-top:24px}
   .wahl h2{font-size:22px;margin:0}
   .wahl button{font:inherit;font-size:22px;font-weight:700;border:0;border-radius:16px;padding:24px;background:var(--acc);color:var(--accink);cursor:pointer}
+  .lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
+  .lang button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:none;color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--card);font-weight:700}
   [hidden]{display:none!important}
 </style>
 <main>
-  <h1>Teste unsere Apps</h1>
-  <p class="soft">Du musst hier nichts eintragen. Wähle dein Handy, tippe auf die Knöpfe und du kannst loslegen.</p>
+  <div class="lang"><button data-lang="de">Deutsch</button><button data-lang="en">English</button></div>
+  <h1 data-en="Test our apps">Teste unsere Apps</h1>
+  <p class="soft" data-en="You don’t have to type anything. Tell us your phone, tap the buttons and you’re ready.">Du musst hier nichts eintragen. Wähle dein Handy, tippe auf die Knöpfe und du kannst loslegen.</p>
 
   <div class="wahl" id="wahl">
-    <h2>Welches Handy hast du?</h2>
+    <h2 data-en="Which phone do you have?">Welches Handy hast du?</h2>
     <button data-os="ios">iPhone</button>
     <button data-os="android">Android</button>
   </div>
@@ -50,60 +54,60 @@
 
   <section id="ios" hidden>
     <div class="step">
-      <h2>So geht’s (Video, 25 Sekunden)</h2>
+      <h2 data-en="How it works (video, 30 seconds)" data-en="How it works (video, 30 seconds)">So geht’s (Video, 30 Sekunden)</h2>
       <video data-ziel="schritt1-ios" controls muted playsinline preload="none" poster="iphone-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
         <source src="iphone-anleitung.mp4" type="video/mp4">
       </video>
     </div>
     <div class="step" id="schritt1-ios">
-      <h2>1. Einmalig: TestFlight installieren</h2>
-      <p class="soft">TestFlight ist die kostenlose Test-App von Apple. Lade sie aus dem App Store und komm danach hierher zurück.</p>
-      <p class="soft"><b>Wichtig:</b> Warte, bis TestFlight fertig installiert ist. Erst dann klappt „Testen“.</p>
-      <a class="btn" href="https://apps.apple.com/app/testflight/id899247664">TestFlight laden</a>
+      <h2 data-en="1. Only once: install TestFlight">1. Einmalig: TestFlight installieren</h2>
+      <p class="soft" data-en="TestFlight is Apple’s free app for testing. Get it from the App Store, then come back here.">TestFlight ist die kostenlose Test-App von Apple. Lade sie aus dem App Store und komm danach hierher zurück.</p>
+      <p class="soft" data-en="&lt;b>Important:&lt;/b> wait until TestFlight is fully installed. Only then “Test” works."><b>Wichtig:</b> Warte, bis TestFlight fertig installiert ist. Erst dann klappt „Testen“.</p>
+      <a class="btn" href="https://apps.apple.com/app/testflight/id899247664" data-en="Get TestFlight">TestFlight laden</a>
     </div>
     <div class="step">
-      <h2>2. App aussuchen</h2>
-      <p class="soft" style="margin:0">Tippe auf „Testen“. TestFlight öffnet sich: erst „Annehmen“, dann „Installieren“. Die App liegt danach auf deinem Startbildschirm.</p>
+      <h2 data-en="2. Choose your apps">2. App aussuchen</h2>
+      <p class="soft" style="margin:0" data-en="Tap “Test”. TestFlight opens: first “Accept”, then “Install”. The app is then on your home screen. &lt;b>Nothing installs by itself: do this for every app.&lt;/b>">Tippe auf „Testen“. TestFlight öffnet sich: erst „Annehmen“, dann „Installieren“. Die App liegt danach auf deinem Startbildschirm. <b>Nichts kommt von allein: Mach das für jede App einzeln.</b></p>
     </div>
     <ul>
-      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span>Freundebuch für unterwegs</span></div><a class="btn" href="https://testflight.apple.com/join/aVzfJjKw">Testen</a></li>
-      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span>Partyspiele</span></div><a class="btn" href="https://testflight.apple.com/join/zWtyKJEN">Testen</a></li>
-      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span>Arcade-Flieger</span></div><a class="btn" href="https://testflight.apple.com/join/2Th5dFCY">Testen</a></li>
-      <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span>Gefängnis-Tycoon</span></div><a class="btn" href="https://testflight.apple.com/join/ZRUN4Zgu">Testen</a></li>
-      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span>Fluglotsen-Spiel</span></div><a class="btn" href="https://testflight.apple.com/join/8nmSxpHs">Testen</a></li>
+      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><a class="btn" href="https://testflight.apple.com/join/aVzfJjKw" data-en="Test">Testen</a></li>
+      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><a class="btn" href="https://testflight.apple.com/join/zWtyKJEN" data-en="Test">Testen</a></li>
+      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span data-en="Arcade flying game">Arcade-Flieger</span></div><a class="btn" href="https://testflight.apple.com/join/2Th5dFCY" data-en="Test">Testen</a></li>
+      <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span data-en="Prison tycoon">Gefängnis-Tycoon</span></div><a class="btn" href="https://testflight.apple.com/join/ZRUN4Zgu" data-en="Test">Testen</a></li>
+      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><a class="btn" href="https://testflight.apple.com/join/8nmSxpHs" data-en="Test">Testen</a></li>
     </ul>
   </section>
 
   <section id="android" hidden>
     <div class="step">
-      <h2>So geht’s (Video, 30 Sekunden)</h2>
+      <h2 data-en="How it works (video, 30 seconds)">So geht’s (Video, 30 Sekunden)</h2>
       <video data-ziel="schritt1" controls muted playsinline preload="none" poster="android-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
         <source src="android-anleitung.mp4" type="video/mp4">
       </video>
     </div>
     <div class="step" id="schritt1">
-      <h2>1. Einmalig: Testergruppe beitreten</h2>
-      <p class="soft">Melde dich mit dem Google-Konto an, das du auf deinem Handy für den Play Store benutzt, und tippe auf „Gruppe beitreten“. Komm danach hierher zurück.</p>
-      <a class="btn" href="https://groups.google.com/g/ludeldoo-app-tester/about" target="_blank" rel="noopener">Gruppe beitreten</a>
+      <h2 data-en="1. Only once: join the tester group">1. Einmalig: Testergruppe beitreten</h2>
+      <p class="soft" data-en="Sign in with the Google account your phone uses for the Play Store and tap “Join group”. Then come back here.">Melde dich mit dem Google-Konto an, das du auf deinem Handy für den Play Store benutzt, und tippe auf „Gruppe beitreten“. Komm danach hierher zurück.</p>
+      <a class="btn" href="https://groups.google.com/g/ludeldoo-app-tester/about" target="_blank" rel="noopener" data-en="Join group">Gruppe beitreten</a>
     </div>
     <div class="step">
-      <h2>2. App aussuchen</h2>
+      <h2 data-en="2. Choose your apps">2. App aussuchen</h2>
       <ol class="soft">
-        <li>Tippe unten bei der App auf „Testen“. Es öffnet sich eine Seite von Google.</li>
-        <li>Tippe dort auf „Tester werden“.</li>
-        <li><b>Wichtig:</b> Danach steht auf derselben Seite ein <b>hellblauer Link</b> „download it on Google Play“. Tippe darauf.</li>
-        <li>Im Play Store auf „Installieren“.</li>
+        <li data-en="Tap “Test” next to the app below. A Google page opens.">Tippe unten bei der App auf „Testen“. Es öffnet sich eine Seite von Google.</li>
+        <li data-en="Tap “Become a tester” there.">Tippe dort auf „Tester werden“.</li>
+        <li data-en="&lt;b>Important:&lt;/b> the same page then shows a &lt;b>light blue link&lt;/b> “download it on Google Play”. Tap it."><b>Wichtig:</b> Danach steht auf derselben Seite ein <b>hellblauer Link</b> „download it on Google Play“. Tippe darauf.</li>
+        <li data-en="In the Play Store tap “Install”.">Im Play Store auf „Installieren“.</li>
       </ol>
-      <p class="soft">Steht da „nicht gefunden“ oder „nicht verfügbar“? Prüfe, ob im Play Store (Profilbild oben rechts) dasselbe Google-Konto gewählt ist wie beim Beitreten. Sonst warte ein paar Stunden und versuche es noch einmal.</p>
-      <p class="soft" style="margin:0"><b>Bitte bleib 14 Tage dabei.</b> Erst dann dürfen wir die App für alle veröffentlichen.</p>
+      <p class="soft" data-en="Does it say “not found” or “not available”? Check that the Play Store (profile picture, top right) uses the same Google account you joined with. Otherwise wait a few hours and try again.">Steht da „nicht gefunden“ oder „nicht verfügbar“? Prüfe, ob im Play Store (Profilbild oben rechts) dasselbe Google-Konto gewählt ist wie beim Beitreten. Sonst warte ein paar Stunden und versuche es noch einmal.</p>
+      <p class="soft" style="margin:0" data-en="&lt;b>Please stay for 14 days.&lt;/b> Only then may we publish the app for everyone."><b>Bitte bleib 14 Tage dabei.</b> Erst dann dürfen wir die App für alle veröffentlichen.</p>
     </div>
     <ul>
-      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span>Freundebuch für unterwegs</span></div><a class="btn" href="https://play.google.com/apps/testing/de.ludeldoo.waypals">Testen</a></li>
-      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span>Partyspiele</span></div><a class="btn" href="https://play.google.com/apps/testing/de.roundly.app">Testen</a></li>
-      <li><img src="inselleben.png" alt=""><div class="name"><b>Inselleben</b><span>Lebenssimulation</span></div><span class="later">kommt bald</span></li>
-      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span>Arcade-Flieger</span></div><a class="btn" href="https://play.google.com/apps/testing/de.warace.game">Testen</a></li>
-      <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span>Gefängnis-Tycoon</span></div><span class="later">kommt bald</span></li>
-      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span>Fluglotsen-Spiel</span></div><span class="later">kommt bald</span></li>
+      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><a class="btn" href="https://play.google.com/apps/testing/de.ludeldoo.waypals" data-en="Test">Testen</a></li>
+      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><a class="btn" href="https://play.google.com/apps/testing/de.roundly.app" data-en="Test">Testen</a></li>
+      <li><img src="inselleben.png" alt=""><div class="name"><b>Inselleben</b><span data-en="Life simulation">Lebenssimulation</span></div><span class="later" data-en="coming soon">kommt bald</span></li>
+      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span data-en="Arcade flying game">Arcade-Flieger</span></div><a class="btn" href="https://play.google.com/apps/testing/de.warace.game" data-en="Test">Testen</a></li>
+      <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span data-en="Prison tycoon">Gefängnis-Tycoon</span></div><span class="later" data-en="coming soon">kommt bald</span></li>
+      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><span class="later" data-en="coming soon">kommt bald</span></li>
     </ul>
   </section>
 </main>
@@ -126,6 +130,17 @@
     if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
     setTimeout(() => document.getElementById(v.dataset.ziel).scrollIntoView({ behavior: 'smooth' }), 400);
   }));
+  // Sprache: Deutsch nur für deutsch eingestellte Handys, sonst Englisch
+  function sprache(l){
+    document.documentElement.lang = l;
+    for (const el of document.querySelectorAll('[data-en]')) {
+      if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.de;
+    }
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => sprache(b.dataset.lang));
+  sprache(/^de/i.test(navigator.language) ? 'de' : 'en');
   show();
 </script>
 </html>
