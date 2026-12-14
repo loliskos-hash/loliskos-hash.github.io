@@ -28,18 +28,27 @@
   .later{color:var(--soft);font-size:14px;white-space:nowrap}
   .step ol{list-style:decimal;margin:0 0 12px;padding-left:22px}
   .step li{display:list-item;background:none;border:0;border-radius:0;padding:0;margin:0 0 6px}
+  .wahl{display:grid;gap:12px;margin-top:24px}
+  .wahl h2{font-size:22px;margin:0}
+  .wahl button{font:inherit;font-size:22px;font-weight:700;border:0;border-radius:16px;padding:24px;background:var(--acc);color:var(--accink);cursor:pointer}
   [hidden]{display:none!important}
 </style>
 <main>
   <h1>Teste unsere Apps</h1>
   <p class="soft">Du musst hier nichts eintragen. Wähle dein Handy, tippe auf die Knöpfe und du kannst loslegen.</p>
 
-  <div class="tabs" role="tablist">
+  <div class="wahl" id="wahl">
+    <h2>Welches Handy hast du?</h2>
+    <button data-os="ios">iPhone</button>
+    <button data-os="android">Android</button>
+  </div>
+
+  <div class="tabs" role="tablist" hidden>
     <button role="tab" id="t-ios" data-os="ios">iPhone</button>
     <button role="tab" id="t-android" data-os="android">Android</button>
   </div>
 
-  <section id="ios">
+  <section id="ios" hidden>
     <div class="step">
       <h2>1. Einmalig: TestFlight installieren</h2>
       <p class="soft">TestFlight ist die kostenlose Test-App von Apple. Lade sie aus dem App Store und komm danach hierher zurück.</p>
@@ -92,19 +101,24 @@
   </section>
 </main>
 <script>
-  function show(os){
+  // Ohne Auswahl (kein #ios/#android im Link) erst fragen, welches Handy
+  function show(){
+    const os = location.hash.slice(1);
+    const gewaehlt = os === 'ios' || os === 'android';
+    document.getElementById('wahl').hidden = gewaehlt;
+    document.querySelector('.tabs').hidden = !gewaehlt;
     for (const o of ['ios','android']) {
       document.getElementById(o).hidden = o !== os;
       document.getElementById('t-'+o).setAttribute('aria-selected', o === os);
     }
   }
-  document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { location.hash = b.dataset.os; show(b.dataset.os); });
+  document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => { location.hash = b.dataset.os; scrollTo(0, 0); });
+  addEventListener('hashchange', show);
   // Nach dem Video zu Schritt 1 scrollen (vorher Vollbild verlassen)
   document.querySelector('video').addEventListener('ended', async () => {
     if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
     setTimeout(() => document.getElementById('schritt1').scrollIntoView({ behavior: 'smooth' }), 400);
   });
-  const h = location.hash.slice(1);
-  show(h === 'ios' || h === 'android' ? h : /android/i.test(navigator.userAgent) ? 'android' : 'ios');
+  show();
 </script>
 </html>
