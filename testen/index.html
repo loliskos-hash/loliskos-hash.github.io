@@ -34,6 +34,8 @@
   .lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
   .lang button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:none;color:var(--ink);cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--card);font-weight:700}
+  .knoepfe{display:flex;flex-direction:column;gap:6px;flex:none;text-align:center}
+  .btn.zwei{background:none;color:var(--acc);border:2px solid var(--acc);padding:8px 14px}
   [hidden]{display:none!important}
 </style>
 <main>
@@ -96,19 +98,19 @@
       <ol class="soft">
         <li data-en="Tap “Test” next to the app below. A Google page opens.">Tippe unten bei der App auf „Testen“. Es öffnet sich eine Seite von Google.</li>
         <li data-en="Tap “Become a tester” there.">Tippe dort auf „Tester werden“.</li>
-        <li data-en="&lt;b>Important:&lt;/b> the same page then shows a &lt;b>light blue link&lt;/b> “download it on Google Play”. Tap it."><b>Wichtig:</b> Danach steht auf derselben Seite ein <b>hellblauer Link</b> „download it on Google Play“. Tippe darauf.</li>
-        <li data-en="In the Play Store tap “Install”.">Im Play Store auf „Installieren“.</li>
+        <li data-en="When it says “You are a tester”, come back to this page.">Steht dort „Du bist Tester“, komm zu dieser Seite zurück.</li>
+        <li data-en="Tap “Install” next to the app. The Play Store opens, tap “Install” there too.">Tippe bei der App auf „Installieren“. Der Play Store öffnet sich, dort auch auf „Installieren“.</li>
       </ol>
       <p class="soft" data-en="Does it say “not found” or “not available”? Check that the Play Store (profile picture, top right) uses the same Google account you joined with. Otherwise wait a few hours and try again.">Steht da „nicht gefunden“ oder „nicht verfügbar“? Prüfe, ob im Play Store (Profilbild oben rechts) dasselbe Google-Konto gewählt ist wie beim Beitreten. Sonst warte ein paar Stunden und versuche es noch einmal.</p>
       <p class="soft" style="margin:0" data-en="&lt;b>Please stay for 14 days.&lt;/b> Only then may we publish the app for everyone."><b>Bitte bleib 14 Tage dabei.</b> Erst dann dürfen wir die App für alle veröffentlichen.</p>
     </div>
     <ul>
-      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><a class="btn" href="https://play.google.com/apps/testing/de.ludeldoo.waypals" data-en="Test">Testen</a></li>
-      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><a class="btn" href="https://play.google.com/apps/testing/de.roundly.app" data-en="Test">Testen</a></li>
-      <li><img src="inselleben.png" alt=""><div class="name"><b>Inselleben</b><span data-en="Life simulation">Lebenssimulation</span></div><a class="btn" href="https://play.google.com/apps/testing/de.inselleben.app" data-en="Test">Testen</a></li>
-      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span data-en="Arcade flying game">Arcade-Flieger</span></div><a class="btn" href="https://play.google.com/apps/testing/de.warace.game" data-en="Test">Testen</a></li>
+      <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><div class="knoepfe"><a class="btn" href="https://play.google.com/apps/testing/de.ludeldoo.waypals" data-en="Test">Testen</a><a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.ludeldoo.waypals" data-en="Install">Installieren</a></div></li>
+      <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><div class="knoepfe"><a class="btn" href="https://play.google.com/apps/testing/de.roundly.app" data-en="Test">Testen</a><a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.roundly.app" data-en="Install">Installieren</a></div></li>
+      <li><img src="inselleben.png" alt=""><div class="name"><b>Inselleben</b><span data-en="Life simulation">Lebenssimulation</span></div><div class="knoepfe"><a class="btn" href="https://play.google.com/apps/testing/de.inselleben.app" data-en="Test">Testen</a><a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.inselleben.app" data-en="Install">Installieren</a></div></li>
+      <li><img src="skyace.png" alt=""><div class="name"><b>Sky Ace</b><span data-en="Arcade flying game">Arcade-Flieger</span></div><div class="knoepfe"><a class="btn" href="https://play.google.com/apps/testing/de.warace.game" data-en="Test">Testen</a><a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.warace.game" data-en="Install">Installieren</a></div></li>
       <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span data-en="Prison tycoon">Gefängnis-Tycoon</span></div><span class="later" data-en="coming soon">kommt bald</span></li>
-      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><a class="btn" href="https://play.google.com/apps/testing/com.loliskos.atctower" data-en="Test">Testen</a></li>
+      <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><div class="knoepfe"><a class="btn" href="https://play.google.com/apps/testing/com.loliskos.atctower" data-en="Test">Testen</a><a class="btn zwei" href="https://play.google.com/store/apps/details?id=com.loliskos.atctower" data-en="Install">Installieren</a></div></li>
     </ul>
   </section>
 </main>
