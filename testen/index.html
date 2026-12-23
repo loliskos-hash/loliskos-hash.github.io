@@ -34,8 +34,10 @@
   .lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
   .lang button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:none;color:var(--ink);cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--card);font-weight:700}
-  .hilfe summary{cursor:pointer;font-weight:600}
-  .hilfe p{margin-top:10px}
+  details summary{cursor:pointer;font-weight:600}
+  details p,details ol,details .direkt{margin-top:12px}
+  details video{margin-top:12px!important}
+  h2.titel{margin:20px 0 6px}
   .direkt{display:flex;flex-wrap:wrap;gap:8px}
   .btn.zwei{background:none;color:var(--acc);border:2px solid var(--acc);padding:8px 14px}
   [hidden]{display:none!important}
@@ -57,22 +59,12 @@
   </div>
 
   <section id="ios" hidden>
-    <div class="step">
-      <h2 data-en="How it works (video, 30 seconds)" data-en="How it works (video, 30 seconds)">So geht’s (Video, 30 Sekunden)</h2>
-      <video data-ziel="schritt1-ios" controls muted playsinline preload="none" poster="iphone-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
-        <source src="iphone-anleitung.mp4" type="video/mp4">
-      </video>
-    </div>
     <div class="step" id="schritt1-ios">
-      <h2 data-en="1. Only once: install TestFlight">1. Einmalig: TestFlight installieren</h2>
-      <p class="soft" data-en="TestFlight is Apple’s free app for testing. Get it from the App Store, then come back here.">TestFlight ist die kostenlose Test-App von Apple. Lade sie aus dem App Store und komm danach hierher zurück.</p>
-      <p class="soft" data-en="&lt;b>Important:&lt;/b> wait until TestFlight is fully installed. Only then “Test” works."><b>Wichtig:</b> Warte, bis TestFlight fertig installiert ist. Erst dann klappt „Testen“.</p>
+      <h2 data-en="1. Install TestFlight">1. TestFlight installieren</h2>
+      <p class="soft" data-en="Only once. Wait until it is fully installed.">Nur einmal. Warte, bis es fertig installiert ist.</p>
       <a class="btn" href="https://apps.apple.com/app/testflight/id899247664" data-en="Get TestFlight">TestFlight laden</a>
     </div>
-    <div class="step">
-      <h2 data-en="2. Choose your apps">2. App aussuchen</h2>
-      <p class="soft" style="margin:0" data-en="Tap “Test”. TestFlight opens: first “Accept”, then “Install”. The app is then on your home screen. &lt;b>Nothing installs by itself: do this for every app.&lt;/b>">Tippe auf „Testen“. TestFlight öffnet sich: erst „Annehmen“, dann „Installieren“. Die App liegt danach auf deinem Startbildschirm. <b>Nichts kommt von allein: Mach das für jede App einzeln.</b></p>
-    </div>
+    <h2 class="titel" data-en="2. Test an app">2. App testen</h2>
     <ul>
       <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><a class="btn" href="https://testflight.apple.com/join/aVzfJjKw" data-en="Test">Testen</a></li>
       <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><a class="btn" href="https://testflight.apple.com/join/zWtyKJEN" data-en="Test">Testen</a></li>
@@ -81,31 +73,27 @@
       <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span data-en="Prison tycoon">Gefängnis-Tycoon</span></div><a class="btn" href="https://testflight.apple.com/join/ZRUN4Zgu" data-en="Test">Testen</a></li>
       <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><a class="btn" href="https://testflight.apple.com/join/8nmSxpHs" data-en="Test">Testen</a></li>
     </ul>
+    <details class="step">
+      <summary data-en="How it works">Anleitung</summary>
+      <video data-ziel="schritt1-ios" controls muted playsinline preload="none" poster="iphone-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
+        <source src="iphone-anleitung.mp4" type="video/mp4">
+      </video>
+      <p class="soft" data-en="Tap “Test”. TestFlight opens: first “Accept”, then “Install”. The app is then on your home screen.">Tippe auf „Testen“. TestFlight öffnet sich: erst „Annehmen“, dann „Installieren“. Die App liegt danach auf deinem Startbildschirm.</p>
+    </details>
+    <details class="step">
+      <summary data-en="Not working?">Funktioniert das nicht?</summary>
+      <p class="soft" data-en="Is TestFlight fully installed? Only then “Test” works. Nothing installs by itself: do this for every app.">Ist TestFlight fertig installiert? Erst dann klappt „Testen“. Nichts kommt von allein: Mach das für jede App einzeln.</p>
+    </details>
   </section>
 
   <section id="android" hidden>
-    <div class="step">
-      <h2 data-en="How it works (video, 30 seconds)">So geht’s (Video, 30 Sekunden)</h2>
-      <video data-ziel="schritt1" controls muted playsinline preload="none" poster="android-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
-        <source src="android-anleitung.mp4" type="video/mp4">
-      </video>
-    </div>
     <div class="step" id="schritt1">
-      <h2 data-en="1. Only once: join the tester group">1. Einmalig: Testergruppe beitreten</h2>
-      <p class="soft" data-en="Sign in with the Google account your phone uses for the Play Store and tap “Join group”. Then come back here.">Melde dich mit dem Google-Konto an, das du auf deinem Handy für den Play Store benutzt, und tippe auf „Gruppe beitreten“. Komm danach hierher zurück.</p>
+      <h2 data-en="1. Join the tester group">1. Testergruppe beitreten</h2>
+      <p class="soft" data-en="Only once, with the Google account from your Play Store.">Nur einmal, mit dem Google-Konto aus deinem Play Store.</p>
       <a class="btn" href="https://groups.google.com/g/ludeldoo-app-tester/about" target="_blank" rel="noopener" data-en="Join group">Gruppe beitreten</a>
     </div>
-    <div class="step">
-      <h2 data-en="2. Choose your apps">2. App aussuchen</h2>
-      <ol class="soft">
-        <li data-en="Tap “Test” next to the app below. A Google page opens.">Tippe unten bei der App auf „Testen“. Es öffnet sich eine Seite von Google.</li>
-        <li data-en="Tap “Become a tester” there.">Tippe dort auf „Tester werden“.</li>
-        <li data-en="&lt;b>Important:&lt;/b> the same page then shows a &lt;b>light blue link&lt;/b> “download it on Google Play”. Tap it."><b>Wichtig:</b> Danach steht auf derselben Seite ein <b>hellblauer Link</b> „download it on Google Play“. Tippe darauf.</li>
-        <li data-en="In the Play Store tap “Install”.">Im Play Store auf „Installieren“.</li>
-      </ol>
-      <p class="soft" data-en="Does it say “not found” or “not available”? Check that the Play Store (profile picture, top right) uses the same Google account you joined with. Otherwise wait a few hours and try again.">Steht da „nicht gefunden“ oder „nicht verfügbar“? Prüfe, ob im Play Store (Profilbild oben rechts) dasselbe Google-Konto gewählt ist wie beim Beitreten. Sonst warte ein paar Stunden und versuche es noch einmal.</p>
-      <p class="soft" style="margin:0" data-en="&lt;b>Please stay for 14 days.&lt;/b> Only then may we publish the app for everyone."><b>Bitte bleib 14 Tage dabei.</b> Erst dann dürfen wir die App für alle veröffentlichen.</p>
-    </div>
+    <h2 class="titel" data-en="2. Test an app">2. App testen</h2>
+    <p class="soft" data-en="Please stay for 14 days.">Bitte bleib 14 Tage dabei.</p>
     <ul>
       <li><img src="waypals.png" alt=""><div class="name"><b>Waypals</b><span data-en="Friendship book for on the go">Freundebuch für unterwegs</span></div><a class="btn" href="https://play.google.com/apps/testing/de.ludeldoo.waypals" data-en="Test">Testen</a></li>
       <li><img src="roundly.png" alt=""><div class="name"><b>Roundly</b><span data-en="Party games">Partyspiele</span></div><a class="btn" href="https://play.google.com/apps/testing/de.roundly.app" data-en="Test">Testen</a></li>
@@ -114,9 +102,21 @@
       <li><img src="ironvale.png" alt=""><div class="name"><b>Ironvale</b><span data-en="Prison tycoon">Gefängnis-Tycoon</span></div><span class="later" data-en="coming soon">kommt bald</span></li>
       <li><img src="towershift.png" alt=""><div class="name"><b>Tower Shift</b><span data-en="Air traffic control game">Fluglotsen-Spiel</span></div><a class="btn" href="https://play.google.com/apps/testing/com.loliskos.atctower" data-en="Test">Testen</a></li>
     </ul>
-    <details class="step hilfe">
+    <details class="step">
+      <summary data-en="How it works">Anleitung</summary>
+      <video data-ziel="schritt1" controls muted playsinline preload="none" poster="android-anleitung.jpg" style="display:block;width:100%;max-width:300px;margin:8px auto 0;border-radius:12px">
+        <source src="android-anleitung.mp4" type="video/mp4">
+      </video>
+      <ol class="soft">
+        <li data-en="Tap “Test” next to the app. A Google page opens.">Tippe bei der App auf „Testen“. Es öffnet sich eine Seite von Google.</li>
+        <li data-en="Tap “Become a tester” there.">Tippe dort auf „Tester werden“.</li>
+        <li data-en="On the same page tap the &lt;b>light blue link&lt;/b> “download it on Google Play”.">Tippe auf derselben Seite auf den <b>hellblauen Link</b> „download it on Google Play“.</li>
+        <li data-en="In the Play Store tap “Install”.">Im Play Store auf „Installieren“.</li>
+      </ol>
+    </details>
+    <details class="step">
       <summary data-en="Not working?">Funktioniert das nicht?</summary>
-      <p class="soft" data-en="First do steps 1 and 2 until it says “You are a tester”. Then tap your app here. It opens directly in the Play Store.">Mach zuerst Schritt 1 und 2, bis „Du bist Tester“ dasteht. Tippe dann hier auf deine App. Sie öffnet sich direkt im Play Store.</p>
+      <p class="soft" data-en="Does Google already say “You are a tester”? Then tap your app here. It opens directly in the Play Store.">Steht bei Google schon „Du bist Tester“? Dann tippe hier auf deine App. Sie öffnet sich direkt im Play Store.</p>
       <div class="direkt">
         <a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.ludeldoo.waypals">Waypals</a>
         <a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.roundly.app">Roundly</a>
@@ -124,6 +124,7 @@
         <a class="btn zwei" href="https://play.google.com/store/apps/details?id=de.warace.game">Sky Ace</a>
         <a class="btn zwei" href="https://play.google.com/store/apps/details?id=com.loliskos.atctower">Tower Shift</a>
       </div>
+      <p class="soft" data-en="Still “not found”? The Play Store (profile picture, top right) must use the same Google account you joined with. Otherwise wait a few hours.">Immer noch „nicht gefunden“? Im Play Store (Profilbild oben rechts) muss dasselbe Google-Konto gewählt sein wie beim Beitreten. Sonst ein paar Stunden warten.</p>
     </details>
   </section>
 </main>
